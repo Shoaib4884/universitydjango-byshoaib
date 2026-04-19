@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Sent Successfully - Admin Hub</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #f8fafc;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .icon-circle {
+            width: 100px;
+            height: 100px;
+            background-color: #ecfdf5;
+            color: #10b981;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .btn-return {
+            border-radius: 12px;
+            padding: 12px 24px;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .student-name {
+            color: #4f46e5;
+            font-weight: 800;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="success-card">
+        <!-- Success Icon -->
+        <div class="icon-circle">
+            <i class="ph-fill ph-check-circle" style="font-size: 60px;"></i>
+        </div>
+
+        <!-- Success Message -->
+        <h2 class="fw-black text-dark mb-3">Message Delivered</h2>
+        <p class="text-muted fs-5 mb-5">
+            Email to <span class="student-name" id="displayRecipient">{{email.Name}}</span> is Successfully Sent.
+        </p>
+
+        <!-- Actions -->
+        <div class="d-grid gap-3">
+            <a href="/Students/{{email.Type}}" class="btn btn-primary btn-return py-3 shadow-sm">
+                <i class="ph-bold ph-arrow-left me-2"></i>Back to Student List
+            </a>
+         
+        </div>
+        
+        <div class="mt-5 text-muted small fw-semibold text-uppercase tracking-wider">
+            
+        </div>
+    </div>
+
+    <script>
+        // Simple logic to grab a name from URL parameters if available
+        // Example: email_success.html?name=Sarah%20Jenkins
+        window.onload = () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const name = urlParams.get('name');
+            if (name) {
+                document.getElementById('displayRecipient').innerText = name;
+            }
+        };
+    </script>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

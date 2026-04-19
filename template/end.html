@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BS Student Management - Vanguard University</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #f8fafc;
+        }
+
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .stat-card {
+            border: none;
+            border-radius: 1.5rem;
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 1.5rem;
+            border: 1px solid #dee2e6;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+
+        .btn-action {
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            transition: all 0.2s;
+        }
+
+        .progress {
+            height: 8px;
+            border-radius: 10px;
+        }
+
+        .badge-reg {
+            font-size: 0.65rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                <div class="bg-primary rounded-3 d-flex align-items-center justify-content-center p-2 shadow-sm" style="width: 40px; height: 40px;">
+                    <i class="ph-bold ph-student text-white"></i>
+                </div>
+                <div>
+                    <span class="fw-bold d-block lh-1">Admin Hub</span>
+                    <small class="text-muted fw-semibold text-uppercase" style="font-size: 10px; letter-spacing: 1px;">BS Department</small>
+                </div>
+            </a>
+            
+            <div class="ms-auto d-flex align-items-center gap-3">
+                <div class="text-end d-none d-md-block">
+                    <span class="d-block fw-bold small text-dark">Administrator</span>
+                    <span class="badge bg-light text-primary border border-primary-subtle badge-reg">Active</span>
+                </div>
+                <button class="btn btn-light rounded-circle p-2 border">
+                    <i class="ph-bold ph-bell"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container py-5">
+        
+        <!-- Header -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5 gap-3">
+            <div>
+                <h1 class="fw-black display-6 mb-1"> {{type}} Student Records</h1>
+                <p class="text-muted mb-0">Academic registry and performance monitoring portal.</p>
+            </div>
+          
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="card stat-card shadow-sm p-4 border-start border-primary border-5">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-primary-subtle p-3 rounded-4">
+                            <i class="ph-fill ph-users-three text-primary fs-3"></i>
+                        </div>
+                        <div>
+                            <p class="text-muted fw-bold text-uppercase mb-0" style="font-size: 11px; letter-spacing: 1px;">Enrollment</p>
+                            <h3 class="fw-black mb-0">1,248</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card stat-card shadow-sm p-4 border-start border-success border-5">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-success-subtle p-3 rounded-4">
+                            <i class="ph-fill ph-shield-check text-success fs-3"></i>
+                        </div>
+                        <div>
+                            <p class="text-muted fw-bold text-uppercase mb-0" style="font-size: 11px; letter-spacing: 1px;">Status</p>
+                            <h3 class="fw-black mb-0 text-success">Verified</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card stat-card shadow-sm p-4 bg-primary text-white">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-white bg-opacity-25 p-3 rounded-4">
+                            <i class="ph-fill ph-lightning text-white fs-3"></i>
+                        </div>
+                        <div>
+                            <p class="text-white text-opacity-75 fw-bold text-uppercase mb-0" style="font-size: 11px; letter-spacing: 1px;">Action Center</p>
+                            <h3 class="fw-black mb-0">Batch Tools</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student Table -->
+        <div class="table-container shadow-sm">
+            <div class="p-4 border-bottom d-flex justify-content-between align-items-center bg-white">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="ph-bold ph-list-bullets text-primary"></i>
+                    <h5 class="mb-0 fw-bold">Academic Roster</h5>
+                </div>
+                <button class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+                    <i class="ph-bold ph-file-pdf me-1"></i> Export PDF
+                </button>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light text-secondary">
+                        <tr>
+                            <th class="ps-4 py-3 fw-bold small text-uppercase">Student Profile</th>
+                            <th class="py-3 fw-bold small text-uppercase">Father</th>
+                            <th class="py-3 fw-bold small text-uppercase">Email Address</th>
+                            <th class="py-3 fw-bold small text-uppercase text-center">Score</th>
+                            <th class="pe-4 py-3 fw-bold small text-uppercase text-center">Course </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        {% for i in Data %}
+                        <tr>
+                            <td class="ps-4">
+                                <div class="fw-bold text-dark">{{i.Name}}</div>
+                                <span class="text-primary fw-bold badge-reg">Reg: ID-001</span>
+                            </td>
+                            <td>{{i.Father}}</td>
+                            <td><a href="#" class="text-decoration-none text-muted small">{{i.Email}}</a></td>
+                            <td>
+                                <div class="text-center">
+                                    <div class="fw-bold mb-1">{{i.Marks}}</div>
+                                    <div class="progress mx-auto" style="width: 60px;">
+                                        <div class="progress-bar bg-primary" style="width: 88%"></div>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td class="pe-4 text-center">
+                                <div class="d-flex justify-content-center gap-2">
+                                   <div class="text-center">
+                                    <div class="fw-bold mb-1">{{i.Course}}</div>
+                                    <div class="progress mx-auto" style="width: 60px;">
+                                        <div class="progress-bar bg-primary" style="width: 88%"></div>
+                                    </div>
+                                </div>
+                                    
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        {% endfor %}
+
+                     
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

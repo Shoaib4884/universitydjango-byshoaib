@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Application Form - Vanguard University</title>
+    <!-- Load Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+            padding-top: 50px;
+            padding-bottom: 50px;
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .application-card {
+            background: #ffffff;
+            border: none;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .card-header-custom {
+            background-color: #3b5998;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #4b5563;
+            font-size: 0.9rem;
+        }
+
+        .form-control, .form-select {
+            padding: 0.75rem 1rem;
+            border-radius: 0.75rem;
+            border: 1px solid #d1d5db;
+            transition: all 0.2s;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #3b5998;
+            box-shadow: 0 0 0 4px rgba(59, 89, 152, 0.1);
+        }
+
+        .btn-apply {
+            background-color: #3b5998;
+            border: none;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn-apply:hover {
+            background-color: #2d4373;
+            transform: translateY(-2px);
+        }
+
+        .course-badge {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container form-container">
+
+        
+        <!-- Application Card -->
+        <div class="card application-card">
+            <div class="card-header-custom">
+                <div class="course-badge">Admission Form - Fall 2024</div>
+                <h1 class="h3 fw-bold mb-0">{{name}}</h1>
+                <p class="mb-0 opacity-75 mt-2">Please fill in your details accurately to apply.</p>
+            </div>
+
+               {% for message in messages %}
+                     <div class="alert alert-success" role="alert">
+                            {{message}}
+                        </div>
+               {% endfor %}
+            
+            <div class="card-body p-4 p-md-5">
+
+            
+
+                <form id="applicationForm" method="post" action="">
+
+                    {% csrf_token %}
+                    
+                    <div class="row g-4">
+                        <!-- Full Name -->
+                        <div class="col-md-6">
+                            <label for="fullName" class="form-label">Student Full Name</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="fas fa-user text-muted"></i></span>
+                                <input type="text" class="form-control border-start-0" name="name" id="fullName" placeholder="Enter your full name" required>
+                            </div>
+                        </div>
+
+                        <!-- Father Name -->
+                        <div class="col-md-6">
+                            <label for="fatherName" class="form-label">Father's Name</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="fas fa-user-friends text-muted"></i></span>
+                                <input type="text" class="form-control border-start-0" name="fathername" id="fatherName" placeholder="Enter father's name" required>
+                            </div>
+                        </div>
+
+                        <!-- Email Address -->
+                        <div class="col-md-6">
+                            <label for="email" class="form-label">Email Address</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="fas fa-envelope text-muted"></i></span>
+                                <input type="email" class="form-control border-start-0" name="email" id="email" placeholder="email@university.edu" required>
+                            </div>
+                        </div>
+
+                        <!-- Gender Dropdown -->
+                        <div class="col-md-6">
+                            <label for="gender" class="form-label">Gender</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="fas fa-venus-mars text-muted"></i></span>
+                                <select class="form-select border-start-0" id="gender" name="gender" required>
+                                    <option value="" selected disabled >Select Gender</option>
+                                    <option value="male" >Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- City -->
+                        <div class="col-md-6">
+                            <label for="city" class="form-label">City</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="fas fa-city text-muted"></i></span>
+                                <input name="city" type="text" class="form-control border-start-0" id="city" placeholder="e.g. New York" required>
+                            </div>
+                        </div>
+
+                        <!-- Inter Marks -->
+                        <div class="col-md-6">
+                            <label for="interMarks" class="form-label">Intermediate / High School Marks</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="fas fa-award text-muted"></i></span>
+                                <input name="marks" type="number" class="form-control border-start-0" id="interMarks" placeholder="Total Marks obtained" min="0" max="1200" required>
+                            </div>
+                            <div class="form-text">Maximum marks allowed: 1200</div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="col-12 mt-5">
+                            <button type="submit" class="btn btn-primary btn-apply w-100 shadow-sm text-white">
+                                <i class="fas fa-paper-plane me-2"></i> Submit Application
+                            </button>
+                            <p class="text-center text-muted mt-3 small">
+                                By submitting, you agree to our university's terms and privacy policy.
+                            </p>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- Back Link -->
+        <div class="text-center mt-4">
+            <a href="#" class="text-decoration-none text-secondary small hover-primary"><i class="fas fa-arrow-left me-1"></i> Back to Course Details</a>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            // Collect basic data
+            const name = document.getElementById('fullName').value;
+            const marks = parseInt(document.getElementById('interMarks').value);
+            const course = "Advanced Computer Science & AI";
+
+            // Additional JS validation check
+            if (marks > 1200) {
+                alert("Error: Intermediate marks cannot exceed 1200.");
+                return;
+            }
+
+            // Simple Success Feedback
+            alert(`Thank you, ${name}!\n\nYour application for "${course}" has been submitted successfully. We will contact you via the email provided.`);
+            
+            // Optionally reset form
+            document.getElementById('applicationForm').reset();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Vanguard University</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Subtle entrance animation */
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-login {
+            animation: fadeInScale 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col justify-center items-center px-4 relative overflow-hidden">
+    
+    <!-- Background Decorative Elements -->
+    <div class="absolute top-[-10%] left-[-10%] w-72 h-72 bg-indigo-100 rounded-full blur-3xl opacity-60"></div>
+    <div class="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-blue-100 rounded-full blur-3xl opacity-60"></div>
+
+    <div class="max-w-md w-full z-10 animate-login">
+        <!-- University Logo/Branding -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-indigo-600 text-white rounded-2xl shadow-xl shadow-indigo-200 mb-4">
+                <i class="fas fa-university text-3xl"></i>
+            </div>
+            <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">Vanguard University</h1>
+            <p class="text-slate-500 mt-2">Access your student or faculty portal</p>
+        </div>
+
+        <!-- Login Card -->
+        <div class="glass-effect p-8 md:p-10 rounded-3xl border border-white shadow-2xl">
+            <h2 class="text-xl font-bold text-slate-800 mb-6 text-center">Sign In</h2>
+
+            {% for message in messages %}
+                    <div class="alert alert-danger" role="alert">
+                            {{message}}
+                        </div>
+            {% endfor %}
+            
+            <form id="loginForm" method="post" action="" class="space-y-5">
+
+                {% csrf_token %}
+                <!-- Name/Username Field -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Username or Full Name</label>
+                    <div class="relative group">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 group-focus-within:text-indigo-600 transition-colors">
+                            <i class="fas fa-user text-sm"></i>
+                        </span>
+                        <input type="text" id="username" required
+                            class="w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-4 focus:ring-indigo-50 focus:border-indigo-500 outline-none transition-all placeholder:text-slate-300" 
+                            placeholder="e.g. John Doe" name="name">
+                    </div>
+                </div>
+
+                <!-- Password Field -->
+                <div>
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="text-sm font-semibold text-slate-700">Password</label>
+                       
+                    </div>
+                    <div class="relative group">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 group-focus-within:text-indigo-600 transition-colors">
+                            <i class="fas fa-lock text-sm"></i>
+                        </span>
+
+                        <input type="password" id="password" name="password" required
+    class="w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none transition-all placeholder:text-slate-300"
+    placeholder="Password">
+
+                    </div>
+                </div>
+
+                <!-- Remember Me Toggle -->
+             
+
+                <!-- Submit Button -->
+                <button type="submit" id="submitBtn"
+                    class="w-full bg-indigo-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-200 active:scale-[0.98] mt-2 flex justify-center items-center gap-2">
+                    <span id="btnText">Secure Login</span>
+                    <i id="btnIcon" class="fas fa-arrow-right text-sm"></i>
+                </button>
+            </form>
+
+            <!-- Registration Link -->
+          
+        </div>
+
+      
+    </div>
+
+    <!-- UI Notification System -->
+    <div id="notificationContainer" class="fixed bottom-8 left-1/2 transform -translate-x-1/2 z-50"></div>
+
+
+</body>
+</html>
